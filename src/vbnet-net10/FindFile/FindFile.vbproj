@@ -1,0 +1,59 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <!-- The root namespace cannot be named FindFile like the program: the project holds the class
+         FindFile (the search component), and the code that the form designer writes for it
+         (FindFile.FindFile) would not compile. -->
+    <RootNamespace>FindFileApp</RootNamespace>
+    <AssemblyName>FindFile</AssemblyName>
+    <StartupObject>Sub Main</StartupObject>
+    <UseWindowsForms>true</UseWindowsForms>
+    <MyType>WindowsForms</MyType>
+    <ApplicationIcon>FindFile.ico</ApplicationIcon>
+    <OptionExplicit>On</OptionExplicit>
+    <OptionStrict>On</OptionStrict>
+    <OptionInfer>On</OptionInfer>
+    <OptionCompare>Binary</OptionCompare>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <!-- Properties of FindFile.exe (they replace the AssemblyInfo.vb file of the .NET Framework projects) -->
+  <PropertyGroup>
+    <Version>1.0.0.0</Version>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <AssemblyTitle>FindFile</AssemblyTitle>
+    <Product>FindFile</Product>
+    <Company>NdxDev</Company>
+    <Description>File search tool for Windows - VB.NET port by NdxDev of TFindFile v4.12 by Kambiz R. Khojasteh</Description>
+    <Copyright>Copyright © 2026 NdxDev (ndxdev@gmail.com) - MIT license. Based on TFindFile by Kambiz R. Khojasteh.</Copyright>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Import Include="System.Drawing" />
+    <Import Include="System.Windows.Forms" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Icon of the main window, and bitmap of the FindFile component in the toolbox -->
+    <EmbeddedResource Include="FindFile.ico" />
+    <EmbeddedResource Include="FindFile\FindFile.bmp" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="My Project\Application.Designer.vb">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Application.myapp</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="My Project\Application.myapp">
+      <Generator>MyApplicationCodeGenerator</Generator>
+      <LastGenOutput>Application.Designer.vb</LastGenOutput>
+    </None>
+  </ItemGroup>
+
+</Project>
