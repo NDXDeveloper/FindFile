@@ -1,0 +1,22 @@
+# Each edition in src\ has its own .gitignore for what its tools write (Visual Studio,
+# the .NET SDK, Lazarus, Inno Setup). This file only covers the whole repository.
+
+# Build outputs, wherever a tool writes them
+.vs/
+bin/
+obj/
+lib/
+backup/
+**/setup/Output/
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Archives and copies made beside the sources
+*.zip
+*.7z
+*.bak
+*.tmp
