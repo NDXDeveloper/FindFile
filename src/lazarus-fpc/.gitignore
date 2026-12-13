@@ -1,0 +1,23 @@
+# Lazarus: unit output folder, executable, backups of the IDE
+lib/
+bin/
+backup/
+*.bak
+
+# Session of the IDE (windows, breakpoints): specific to each user
+*.lps
+
+# Resource file of the project (icon, version, manifest): Lazarus writes it again
+# from the project options when it builds
+*.res
+
+# Installer built by setup\build.cmd
+setup/Output/
+
+# Compiler output, when the project is compiled outside of these folders
+*.o
+*.ppu
+*.or
+*.compiled
+*.dbg
+*.exe

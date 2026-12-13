@@ -1,0 +1,884 @@
+object MainForm: TMainForm
+  Left = 320
+  Height = 462
+  Top = 180
+  Width = 538
+  Caption = 'FindFile'
+  ClientHeight = 462
+  ClientWidth = 538
+  Constraints.MinHeight = 361
+  Constraints.MinWidth = 538
+  Font.Height = -11
+  Font.Name = 'Tahoma'
+  KeyPreview = True
+  OnCloseQuery = FormCloseQuery
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnKeyDown = FormKeyDown
+  OnShow = FormShow
+  Position = poWorkAreaCenter
+  LCLVersion = '4.8.0.0'
+  object FindButton: TButton
+    Left = 425
+    Height = 25
+    Top = 28
+    Width = 104
+    Caption = '&Find'
+    Default = True
+    Anchors = [akTop, akRight]
+    TabOrder = 0
+    OnClick = FindButtonClick
+  end
+  object StopButton: TButton
+    Left = 425
+    Height = 25
+    Top = 59
+    Width = 104
+    Caption = '&Stop'
+    Cancel = True
+    Anchors = [akTop, akRight]
+    Enabled = False
+    TabOrder = 1
+    OnClick = StopButtonClick
+  end
+  object PageControl: TPageControl
+    Left = 8
+    Height = 217
+    Top = 8
+    Width = 408
+    ActivePage = TabSheet1
+    Anchors = [akTop, akLeft, akRight]
+    TabOrder = 2
+    TabStop = False
+    MultiLine = True
+    TabIndex = 0
+    object TabSheet1: TTabSheet
+      Caption = 'Name && Location'
+      ClientHeight = 191
+      ClientWidth = 400
+      object Label1: TLabel
+        Left = 13
+        Height = 13
+        Top = 6
+        Width = 257
+        Caption = 'File &Name (Separate multiple names with semicolon):'
+        FocusControl = FileNameEdit
+      end
+      object FileNameEdit: TEdit
+        Left = 13
+        Height = 21
+        Top = 22
+        Width = 373
+        Anchors = [akTop, akLeft, akRight]
+        TabOrder = 1
+        Text = '*.txt'
+      end
+      object Label2: TLabel
+        Left = 13
+        Height = 13
+        Top = 63
+        Width = 270
+        Caption = '&Location (Separate multiple directories with semicolon):'
+        FocusControl = LocationEdit
+      end
+      object LocationEdit: TEdit
+        Left = 13
+        Height = 21
+        Top = 79
+        Width = 339
+        Anchors = [akTop, akLeft, akRight]
+        TabOrder = 3
+        Text = 'C:\'
+      end
+      object BrowseButton: TButton
+        Left = 356
+        Height = 23
+        Top = 78
+        Width = 30
+        Caption = '...'
+        Anchors = [akTop, akRight]
+        TabOrder = 4
+        OnClick = BrowseButtonClick
+      end
+      object Subfolders: TCheckBox
+        Left = 270
+        Height = 17
+        Top = 105
+        Width = 114
+        AutoSize = False
+        Caption = 'Include s&ubfolders'
+        Checked = True
+        State = cbChecked
+        Anchors = [akTop, akRight]
+        TabOrder = 5
+      end
+      object Label3: TLabel
+        Left = 13
+        Height = 13
+        Top = 121
+        Width = 50
+        Caption = '&Content:'
+        FocusControl = PhraseEdit
+      end
+      object PhraseEdit: TEdit
+        Left = 13
+        Height = 21
+        Top = 137
+        Width = 373
+        Anchors = [akTop, akLeft, akRight]
+        TabOrder = 7
+      end
+      object Negate: TCheckBox
+        Left = 116
+        Height = 17
+        Top = 162
+        Width = 69
+        AutoSize = False
+        Caption = 'E&xcluded'
+        Anchors = [akTop, akRight]
+        TabOrder = 8
+      end
+      object WholeWord: TCheckBox
+        Left = 195
+        Height = 17
+        Top = 162
+        Width = 85
+        AutoSize = False
+        Caption = '&Whole Word'
+        Anchors = [akTop, akRight]
+        TabOrder = 9
+      end
+      object CaseSensitive: TCheckBox
+        Left = 288
+        Height = 17
+        Top = 162
+        Width = 96
+        AutoSize = False
+        Caption = 'Case Sens&itive'
+        Anchors = [akTop, akRight]
+        TabOrder = 10
+      end
+    end
+    object TabSheet3: TTabSheet
+      Caption = 'Date && Time'
+      ClientHeight = 191
+      ClientWidth = 400
+      object PageControl1: TPageControl
+        Left = 19
+        Height = 161
+        Top = 15
+        Width = 358
+        ActivePage = TabSheet4
+        Anchors = [akTop, akLeft, akRight]
+        TabOrder = 0
+        MultiLine = True
+        TabIndex = 0
+        object TabSheet4: TTabSheet
+          Caption = 'Created'
+          ClientHeight = 135
+          ClientWidth = 350
+          object CBD: TCheckBox
+            Left = 32
+            Height = 17
+            Top = 20
+            Width = 88
+            AutoSize = False
+            Caption = '&Before Date:'
+            TabOrder = 0
+            OnChange = DateCheckChange
+          end
+          object CreatedBeforeDate: TDateTimePicker
+            Left = 32
+            Height = 21
+            Top = 37
+            Width = 130
+            AutoSize = False
+            DateMode = dmComboBox
+            Kind = dtkDate
+            Enabled = False
+            TabOrder = 1
+          end
+          object CBT: TCheckBox
+            Left = 177
+            Height = 17
+            Top = 20
+            Width = 87
+            AutoSize = False
+            Caption = 'Before Ti&me:'
+            TabOrder = 2
+            OnChange = DateCheckChange
+          end
+          object CreatedBeforeTime: TDateTimePicker
+            Left = 177
+            Height = 21
+            Top = 37
+            Width = 105
+            AutoSize = False
+            DateMode = dmUpDown
+            Kind = dtkTime
+            Enabled = False
+            TabOrder = 3
+          end
+          object CAD: TCheckBox
+            Left = 32
+            Height = 17
+            Top = 78
+            Width = 81
+            AutoSize = False
+            Caption = '&After Date:'
+            TabOrder = 4
+            OnChange = DateCheckChange
+          end
+          object CreatedAfterDate: TDateTimePicker
+            Left = 32
+            Height = 21
+            Top = 95
+            Width = 130
+            AutoSize = False
+            DateMode = dmComboBox
+            Kind = dtkDate
+            Enabled = False
+            TabOrder = 5
+          end
+          object CAT: TCheckBox
+            Left = 177
+            Height = 17
+            Top = 78
+            Width = 80
+            AutoSize = False
+            Caption = 'After Tim&e:'
+            TabOrder = 6
+            OnChange = DateCheckChange
+          end
+          object CreatedAfterTime: TDateTimePicker
+            Left = 177
+            Height = 21
+            Top = 95
+            Width = 105
+            AutoSize = False
+            DateMode = dmUpDown
+            Kind = dtkTime
+            Enabled = False
+            TabOrder = 7
+          end
+        end
+        object TabSheet5: TTabSheet
+          Caption = 'Modified'
+          ClientHeight = 135
+          ClientWidth = 350
+          object MBD: TCheckBox
+            Left = 32
+            Height = 17
+            Top = 28
+            Width = 88
+            AutoSize = False
+            Caption = '&Before Date:'
+            TabOrder = 0
+            OnChange = DateCheckChange
+          end
+          object ModifiedBeforeDate: TDateTimePicker
+            Left = 32
+            Height = 21
+            Top = 45
+            Width = 130
+            AutoSize = False
+            DateMode = dmComboBox
+            Kind = dtkDate
+            Enabled = False
+            TabOrder = 1
+          end
+          object MBT: TCheckBox
+            Left = 177
+            Height = 17
+            Top = 28
+            Width = 87
+            AutoSize = False
+            Caption = 'Before Ti&me:'
+            TabOrder = 2
+            OnChange = DateCheckChange
+          end
+          object ModifiedBeforeTime: TDateTimePicker
+            Left = 177
+            Height = 21
+            Top = 45
+            Width = 105
+            AutoSize = False
+            DateMode = dmUpDown
+            Kind = dtkTime
+            Enabled = False
+            TabOrder = 3
+          end
+          object MAD: TCheckBox
+            Left = 32
+            Height = 17
+            Top = 86
+            Width = 81
+            AutoSize = False
+            Caption = '&After Date:'
+            TabOrder = 4
+            OnChange = DateCheckChange
+          end
+          object ModifiedAfterDate: TDateTimePicker
+            Left = 32
+            Height = 21
+            Top = 103
+            Width = 130
+            AutoSize = False
+            DateMode = dmComboBox
+            Kind = dtkDate
+            Enabled = False
+            TabOrder = 5
+          end
+          object MAT: TCheckBox
+            Left = 177
+            Height = 17
+            Top = 86
+            Width = 80
+            AutoSize = False
+            Caption = 'After Tim&e:'
+            TabOrder = 6
+            OnChange = DateCheckChange
+          end
+          object ModifiedAfterTime: TDateTimePicker
+            Left = 177
+            Height = 21
+            Top = 103
+            Width = 105
+            AutoSize = False
+            DateMode = dmUpDown
+            Kind = dtkTime
+            Enabled = False
+            TabOrder = 7
+          end
+        end
+        object TabSheet6: TTabSheet
+          Caption = 'Accessed'
+          ClientHeight = 135
+          ClientWidth = 350
+          object ABD: TCheckBox
+            Left = 32
+            Height = 17
+            Top = 28
+            Width = 88
+            AutoSize = False
+            Caption = '&Before Date:'
+            TabOrder = 0
+            OnChange = DateCheckChange
+          end
+          object AccessedBeforeDate: TDateTimePicker
+            Left = 32
+            Height = 21
+            Top = 45
+            Width = 130
+            AutoSize = False
+            DateMode = dmComboBox
+            Kind = dtkDate
+            Enabled = False
+            TabOrder = 1
+          end
+          object ABT: TCheckBox
+            Left = 177
+            Height = 17
+            Top = 28
+            Width = 87
+            AutoSize = False
+            Caption = 'Before Ti&me:'
+            TabOrder = 2
+            OnChange = DateCheckChange
+          end
+          object AccessedBeforeTime: TDateTimePicker
+            Left = 177
+            Height = 21
+            Top = 45
+            Width = 105
+            AutoSize = False
+            DateMode = dmUpDown
+            Kind = dtkTime
+            Enabled = False
+            TabOrder = 3
+          end
+          object AAD: TCheckBox
+            Left = 32
+            Height = 17
+            Top = 86
+            Width = 81
+            AutoSize = False
+            Caption = '&After Date:'
+            TabOrder = 4
+            OnChange = DateCheckChange
+          end
+          object AccessedAfterDate: TDateTimePicker
+            Left = 32
+            Height = 21
+            Top = 103
+            Width = 130
+            AutoSize = False
+            DateMode = dmComboBox
+            Kind = dtkDate
+            Enabled = False
+            TabOrder = 5
+          end
+          object AAT: TCheckBox
+            Left = 177
+            Height = 17
+            Top = 86
+            Width = 80
+            AutoSize = False
+            Caption = 'After Tim&e:'
+            TabOrder = 6
+            OnChange = DateCheckChange
+          end
+          object AccessedAfterTime: TDateTimePicker
+            Left = 177
+            Height = 21
+            Top = 103
+            Width = 105
+            AutoSize = False
+            DateMode = dmUpDown
+            Kind = dtkTime
+            Enabled = False
+            TabOrder = 7
+          end
+        end
+      end
+    end
+    object TabSheet2: TTabSheet
+      Caption = 'Size && Attributes'
+      ClientHeight = 191
+      ClientWidth = 400
+      object FileSize: TGroupBox
+        Left = 14
+        Height = 58
+        Top = 4
+        Width = 372
+        Caption = 'Size'
+        ClientHeight = 40
+        ClientWidth = 368
+        Anchors = [akTop, akLeft, akRight]
+        TabOrder = 0
+        TabStop = False
+        object Label11: TLabel
+          Left = 9
+          Height = 13
+          Top = 0
+          Width = 51
+          Caption = 'At L&east:'
+          FocusControl = SizeMin
+        end
+        object SizeMin: TSpinEdit
+          Left = 9
+          Height = 21
+          Top = 13
+          Width = 87
+          MaxValue = 32767
+          TabOrder = 1
+        end
+        object SizeMinUnit: TComboBox
+          Left = 99
+          Height = 21
+          Top = 13
+          Width = 49
+          ItemHeight = 13
+          Items.Strings = (
+            'Bytes'
+            'KB'
+            'MB'
+            'GB'
+          )
+          Style = csDropDownList
+          TabOrder = 2
+        end
+        object Label10: TLabel
+          Left = 175
+          Height = 13
+          Top = 0
+          Width = 48
+          Caption = 'At &Most:'
+          FocusControl = SizeMax
+        end
+        object SizeMax: TSpinEdit
+          Left = 174
+          Height = 21
+          Top = 13
+          Width = 87
+          MaxValue = 32767
+          TabOrder = 4
+        end
+        object SizeMaxUnit: TComboBox
+          Left = 267
+          Height = 21
+          Top = 13
+          Width = 49
+          ItemHeight = 13
+          Items.Strings = (
+            'Bytes'
+            'KB'
+            'MB'
+            'GB'
+          )
+          Style = csDropDownList
+          TabOrder = 5
+        end
+      end
+      object Attributes: TGroupBox
+        Left = 14
+        Height = 101
+        Top = 66
+        Width = 372
+        Caption = 'Attributes'
+        ClientHeight = 83
+        ClientWidth = 368
+        Anchors = [akTop, akLeft, akRight]
+        TabOrder = 1
+        TabStop = False
+        object ArchiveAttr: TCheckBox
+          Left = 8
+          Height = 17
+          Top = 3
+          Width = 62
+          AllowGrayed = True
+          AutoSize = False
+          Caption = 'Archive'
+          State = cbGrayed
+          TabOrder = 0
+        end
+        object SystemAttr: TCheckBox
+          Left = 97
+          Height = 17
+          Top = 3
+          Width = 61
+          AllowGrayed = True
+          AutoSize = False
+          Caption = 'System'
+          TabOrder = 1
+        end
+        object CompressedAttr: TCheckBox
+          Left = 186
+          Height = 17
+          Top = 3
+          Width = 85
+          AllowGrayed = True
+          AutoSize = False
+          Caption = 'Compressed'
+          State = cbGrayed
+          TabOrder = 2
+        end
+        object ReparsePointAttr: TCheckBox
+          Left = 274
+          Height = 17
+          Top = 3
+          Width = 93
+          AllowGrayed = True
+          AutoSize = False
+          Caption = 'Reparse Point'
+          State = cbGrayed
+          TabOrder = 3
+        end
+        object ReadonlyAttr: TCheckBox
+          Left = 8
+          Height = 17
+          Top = 23
+          Width = 71
+          AllowGrayed = True
+          AutoSize = False
+          Caption = 'Readonly'
+          State = cbGrayed
+          TabOrder = 4
+        end
+        object HiddenAttr: TCheckBox
+          Left = 97
+          Height = 17
+          Top = 23
+          Width = 59
+          AllowGrayed = True
+          AutoSize = False
+          Caption = 'Hidden'
+          TabOrder = 5
+        end
+        object EncryptedAttr: TCheckBox
+          Left = 186
+          Height = 17
+          Top = 23
+          Width = 75
+          AllowGrayed = True
+          AutoSize = False
+          Caption = 'Encrypted'
+          State = cbGrayed
+          TabOrder = 6
+        end
+        object SparseFileAttr: TCheckBox
+          Left = 274
+          Height = 17
+          Top = 23
+          Width = 78
+          AllowGrayed = True
+          AutoSize = False
+          Caption = 'Sparse File'
+          State = cbGrayed
+          TabOrder = 7
+        end
+        object DirectoryAttr: TCheckBox
+          Left = 8
+          Height = 17
+          Top = 41
+          Width = 70
+          AllowGrayed = True
+          AutoSize = False
+          Caption = 'Directory'
+          TabOrder = 8
+        end
+        object OfflineAttr: TCheckBox
+          Left = 97
+          Height = 17
+          Top = 41
+          Width = 58
+          AllowGrayed = True
+          AutoSize = False
+          Caption = 'Offline'
+          State = cbGrayed
+          TabOrder = 9
+        end
+        object TemporaryAttr: TCheckBox
+          Left = 186
+          Height = 17
+          Top = 41
+          Width = 78
+          AllowGrayed = True
+          AutoSize = False
+          Caption = 'Temporary'
+          State = cbGrayed
+          TabOrder = 10
+        end
+        object DeviceAttr: TCheckBox
+          Left = 274
+          Height = 17
+          Top = 41
+          Width = 58
+          AllowGrayed = True
+          AutoSize = False
+          Caption = 'Device'
+          State = cbGrayed
+          TabOrder = 11
+        end
+        object NormalAttr: TCheckBox
+          Left = 8
+          Height = 17
+          Top = 60
+          Width = 59
+          AllowGrayed = True
+          AutoSize = False
+          Caption = 'Normal'
+          State = cbGrayed
+          TabOrder = 12
+        end
+        object VirtualAttr: TCheckBox
+          Left = 97
+          Height = 17
+          Top = 60
+          Width = 56
+          AllowGrayed = True
+          AutoSize = False
+          Caption = 'Virtual'
+          State = cbGrayed
+          TabOrder = 13
+        end
+        object NotContentIndexedAttr: TCheckBox
+          Left = 186
+          Height = 17
+          Top = 60
+          Width = 128
+          AllowGrayed = True
+          AutoSize = False
+          Caption = 'Not Content Indexed'
+          State = cbGrayed
+          TabOrder = 14
+        end
+      end
+      object AttrLegend: TLabel
+        Left = 17
+        Height = 13
+        Top = 171
+        Width = 330
+        Caption = 'Checked = must be set,  unchecked = must not be set,  filled' +
+          ' = ignored'
+        Font.Color = clGrayText
+        Font.Height = -11
+        Font.Name = 'Tahoma'
+        ParentFont = False
+        ShowAccelChar = False
+      end
+    end
+    object TabSheet7: TTabSheet
+      Caption = 'Filters'
+      ClientHeight = 191
+      ClientWidth = 400
+      object Label4: TLabel
+        Left = 8
+        Height = 13
+        Top = 8
+        Width = 196
+        Caption = '&Enter each file mask on a separate line, for example:  *.tm' +
+          'p   *\obj\*'
+        FocusControl = Filters
+      end
+      object Filters: TMemo
+        Left = 8
+        Height = 123
+        Top = 24
+        Width = 384
+        Anchors = [akTop, akLeft, akRight, akBottom]
+        TabOrder = 1
+        ScrollBars = ssVertical
+        WordWrap = False
+      end
+      object Label6: TLabel
+        Left = 8
+        Height = 13
+        Top = 152
+        Width = 302
+        Caption = 'As default, all file masks will be considered as exclusion f' +
+          'ilter. '
+        ShowAccelChar = False
+      end
+      object Label5: TLabel
+        Left = 8
+        Height = 13
+        Top = 168
+        Width = 388
+        Caption = 'Insert a greater than sign (>) in front of a file mask to ma' +
+          'rk it as inclusion filter.'
+        ShowAccelChar = False
+      end
+    end
+  end
+  object Threaded: TCheckBox
+    Left = 425
+    Height = 17
+    Top = 95
+    Width = 108
+    AutoSize = False
+    Caption = '&Threaded Search'
+    Checked = True
+    State = cbChecked
+    Anchors = [akTop, akRight]
+    TabOrder = 3
+  end
+  object FoundFiles: TListView
+    Left = 8
+    Height = 209
+    Top = 232
+    Width = 524
+    Anchors = [akTop, akLeft, akRight, akBottom]
+    Columns = <
+      item
+        Caption = 'Name'
+        Width = 130
+      end
+      item
+        Caption = 'Location'
+        Width = 200
+      end
+      item
+        Alignment = taRightJustify
+        Caption = 'Size'
+        Width = 70
+      end
+      item
+        Caption = 'Modified'
+        Width = 120
+      end>
+    HideSelection = False
+    OwnerData = True
+    PopupMenu = FilesMenu
+    ReadOnly = True
+    RowSelect = True
+    SmallImages = FileIcons
+    TabOrder = 4
+    ViewStyle = vsReport
+    OnColumnClick = FoundFilesColumnClick
+    OnData = FoundFilesData
+    OnDblClick = FoundFilesDblClick
+    OnResize = FoundFilesResize
+  end
+  object ProgressImagePanel: TPanel
+    Left = 425
+    Height = 104
+    Top = 121
+    Width = 104
+    BevelOuter = bvNone
+    BorderStyle = bsSingle
+    ClientHeight = 100
+    ClientWidth = 100
+    Color = clWindow
+    ParentBackground = False
+    ParentColor = False
+    Anchors = [akTop, akRight]
+    TabOrder = 6
+    Visible = False
+    object ProgressImage: TPaintBox
+      Left = 0
+      Height = 100
+      Top = 0
+      Width = 100
+      Align = alClient
+      OnPaint = ProgressImagePaint
+    end
+  end
+  object StatusBar: TStatusBar
+    Left = 0
+    Height = 19
+    Top = 443
+    Width = 538
+    AutoSize = False
+    SimplePanel = True
+  end
+  object FilesMenu: TPopupMenu
+    OnPopup = FilesMenuPopup
+    Left = 448
+    Top = 264
+    object OpenFileItem: TMenuItem
+      Caption = 'Open'
+      Default = True
+      OnClick = OpenFileItemClick
+    end
+    object OpenFileLocationItem: TMenuItem
+      Caption = 'Open File Location'
+      OnClick = OpenFileLocationItemClick
+    end
+    object PopupSeparator: TMenuItem
+      Caption = '-'
+    end
+    object ExportCsvItem: TMenuItem
+      Caption = 'Export List to CSV...'
+      OnClick = ExportCsvItemClick
+    end
+    object CopyListItem: TMenuItem
+      Caption = 'Copy List to Clipboard'
+      OnClick = CopyListItemClick
+    end
+  end
+  object ProgressImageTimer: TTimer
+    Enabled = False
+    Interval = 100
+    OnTimer = ProgressImageTimerTimer
+    Left = 448
+    Top = 312
+  end
+  object FileIcons: TImageList
+    Left = 448
+    Top = 360
+  end
+  object FolderDialog: TSelectDirectoryDialog
+    Title = 'Select a folder to add to the search locations.'
+    Left = 368
+    Top = 264
+  end
+  object ExportDialog: TSaveDialog
+    Title = 'Export List to CSV'
+    DefaultExt = '.csv'
+    Filter = 'CSV files (*.csv)|*.csv|All files (*.*)|*.*'
+    Options = [ofOverwritePrompt, ofPathMustExist, ofEnableSizing, ofViewDetail]
+    Left = 368
+    Top = 312
+  end
+end
