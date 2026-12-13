@@ -1,0 +1,58 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <!-- The namespace cannot be named FindFile like the program: the project holds the class
+         FindFile (the search component), and a class which has the name of its namespace
+         cannot be used by its simple name. -->
+    <RootNamespace>FindFileApp</RootNamespace>
+    <AssemblyName>FindFile</AssemblyName>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationIcon>FindFile.ico</ApplicationIcon>
+    <!-- C# 13 is the latest version of the language that Visual Studio 2022 knows: the
+         solution is meant for Visual Studio 2022 and for Visual Studio 2026. -->
+    <LangVersion>13.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <!-- Each source file names the namespaces it uses, so that the files of the search
+         component can be added to any project as they are. -->
+    <ImplicitUsings>disable</ImplicitUsings>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- CS1591: a public member has no XML comment (the constructors and the overrides,
+         whose role is obvious, are not commented) -->
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+
+  <!-- Settings applied when the program starts, by ApplicationConfiguration.Initialize
+       (see Program.cs) -->
+  <PropertyGroup>
+    <ApplicationVisualStyles>true</ApplicationVisualStyles>
+    <ApplicationUseCompatibleTextRendering>false</ApplicationUseCompatibleTextRendering>
+    <!-- Same display as the .NET Framework edition of FindFile: on a screen scaled above
+         100 %, Windows enlarges the window as a whole.
+         Without this setting a .NET program is "system aware": the text is sharper on such
+         screens, but the columns of the list keep their width in pixels and cut their
+         text - they have to be scaled in MainForm before this mode is used. -->
+    <ApplicationHighDpiMode>DpiUnaware</ApplicationHighDpiMode>
+  </PropertyGroup>
+
+  <!-- Properties of FindFile.exe (they replace the AssemblyInfo.cs file of the .NET Framework projects) -->
+  <PropertyGroup>
+    <Version>1.0.0.0</Version>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <AssemblyTitle>FindFile</AssemblyTitle>
+    <Product>FindFile</Product>
+    <Company>NdxDev</Company>
+    <Description>File search tool for Windows - C# port by NdxDev of TFindFile v4.12 by Kambiz R. Khojasteh</Description>
+    <Copyright>Copyright © 2026 NdxDev (ndxdev@gmail.com) - MIT license. Based on TFindFile by Kambiz R. Khojasteh.</Copyright>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Icon of the main window, and bitmap of the FindFile component in the toolbox. The
+         bitmap is named after the namespace of the component, where the toolbox looks for
+         it, not after its folder. -->
+    <EmbeddedResource Include="FindFile.ico" />
+    <EmbeddedResource Include="FindFile\FindFile.bmp" LogicalName="FindFileApp.FindFile.bmp" />
+  </ItemGroup>
+
+</Project>
